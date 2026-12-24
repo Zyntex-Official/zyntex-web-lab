@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Zyntex Password Entropy Checker</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <h1 class="header">Welcome to Zyntex Password Entropy Checker.</h1>
+        <p class="info">In short, This is my first project, you can put in any password and it will let you know how strong it is.</p>
+        <div class="field">
+            <label for="password-entry">Password</label>
+            <input id="password-entry" type="password" class="password-entry" autocomplete="off">
+        </div>
+
+        <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="fill"></div>
+        </div>
+        <p class="strength-label" aria-live="polite">Enter a password</p>
+    </body>
+</html>

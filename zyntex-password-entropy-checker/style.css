@@ -1,0 +1,81 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem 1rem;
+    background-color: royalblue;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.header {
+    margin: 0;
+    text-align: center;
+}
+
+.info {
+    margin: 0 0 0.5rem;
+    max-width: 46ch;
+    text-align: center;
+    opacity: 0.92;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    width: min(320px, 85vw);
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.password-entry {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: rgba(11, 18, 32, 0.45);
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.track {
+    width: min(320px, 85vw);
+    height: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    background-color: rgba(11, 18, 32, 0.65);
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background-color: #64748b;
+    transition: width 160ms ease, background-color 160ms ease;
+}
+
+.track[data-tier="weak"] .fill        { background-color: #ef4444; }
+.track[data-tier="fair"] .fill        { background-color: #f59e0b; }
+.track[data-tier="good"] .fill        { background-color: #38bdf8; }
+.track[data-tier="strong"] .fill      { background-color: #22c55e; }
+
+.strength-label {
+    margin: 0;
+    text-align: center;
+    font-size: 0.95rem;
+}
