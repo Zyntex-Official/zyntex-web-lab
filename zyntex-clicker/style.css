@@ -1,0 +1,186 @@
+:root {
+  --bg-top: #070d19;
+  --bg-mid: #0b1220;
+  --bg-bottom: #12243d;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-border: rgba(148, 163, 184, 0.22);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-bright: #7dd3fc;
+  --accent-strong: #0284c7;
+  --accent-deep: #0369a1;
+  --accent-ink: #04101c;
+  --focus-ring: rgba(56, 189, 248, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 10%, rgba(56, 189, 248, 0.22), transparent 65%),
+    radial-gradient(circle at 82% 85%, rgba(14, 165, 233, 0.14), transparent 50%),
+    linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+}
+
+/* Subtle dot-grid overlay for a lab/engineering feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 25%, transparent 80%);
+}
+
+/* Works even without adding a wrapper div—styles the flow cleanly */
+body > :is(.header, .info, .btn) {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #ffffff 15%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(2, 132, 199, 0.22));
+}
+
+.info {
+  margin: 0 0 2rem;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Hero-grade clicker button */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-width: 14rem;
+  min-height: 4.25rem;
+  padding: 1.05rem 2.25rem;
+  border: 1px solid rgba(186, 230, 253, 0.55);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 42%, var(--accent-strong) 100%);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 -4px 0 var(--accent-deep) inset,
+    0 14px 32px rgba(2, 132, 199, 0.42),
+    0 0 0 1px rgba(7, 13, 25, 0.5);
+  transition:
+    transform 130ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 130ms ease,
+    filter 130ms ease;
+}
+
+/* Soft ambient glow behind the button */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.45), transparent 72%);
+  opacity: 0.55;
+  filter: blur(12px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.72) inset,
+    0 -4px 0 var(--accent-deep) inset,
+    0 20px 40px rgba(56, 189, 248, 0.52),
+    0 0 0 1px rgba(125, 211, 252, 0.35);
+}
+
+.btn:hover::before {
+  opacity: 0.95;
+  transform: scale(1.04);
+}
+
+/* Real physical clicker depression */
+.btn:active {
+  transform: translateY(3px) scale(0.975);
+  box-shadow:
+    0 3px 10px rgba(4, 16, 28, 0.55) inset,
+    0 4px 14px rgba(2, 132, 199, 0.3);
+}
+
+.btn:active::before {
+  opacity: 0.35;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--text-main);
+  outline-offset: 4px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 0 0 7px var(--focus-ring);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.45);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:disabled::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    display: none;
+  }
+
+  .btn,
+  .btn::before {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:hover::before,
+  .btn:active {
+    transform: none;
+  }
+}
