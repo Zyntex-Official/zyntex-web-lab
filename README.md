@@ -5,6 +5,7 @@ A personal sandbox and learning folder for small, hands-on web experiments—mos
 ## Structure
 
 - `password-entropy-checker/` — Client-side password entropy estimator (`index.html`, `style.css`, `app.js`) with pool detection, tier states, and accessibility attributes.
+- `zyntex-clicker/` — Local-first click counter (`index.html`, `style.css`, `app.js`) using `localStorage` persistence and styled UI states.
 - *(More mini-projects will be added here as I work through them—e.g., offline encoders/decoders, UI reps, etc.)*
 
 ## Quick Start
